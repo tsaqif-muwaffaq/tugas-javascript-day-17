@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<p id="surat">Loading...</p>
+<script>
+fetch("https://equran.id/api/v2/surat/1")
+.then(r=>r.json())
+.then(d=>document.getElementById("surat").innerText=d.data.namaLatin)
+.catch(err=>document.getElementById("surat").innerText="Error: "+err);
+</script>
+</body>
+</html>
